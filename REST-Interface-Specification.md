@@ -9,31 +9,34 @@ The purpose of this document is to define the REST interface of the Registry com
 
 List all organizations
 
-`GET /v1/{organization}`
+`GET /v1/{org}`
 
 Get details of organization and list datasets
 
-`POST /v1/{organization}`
+`POST /v1/{org}`
 
 Create new organization
 
-`PUT /v1/{organization}`
+`DELETE /v1/{org}`
 
-Edit organization
-
+Delete organization and all its contents
 
 ### Dataset
 
-`GET /v1/{organization}/{dataset}`
+`GET /v1/{org}/{dataset}`
 
 Get details of dataset
 
-`POST /v1/`
+`POST /v1/{org}/{dataset}`
 
-Create new organization
+Create new dataset
 
-`PUT /v1/{organization}`
+`PUT /v1/{org}/{dataset}`
 
-Edit organization
+Edit dataset
 
-### File
+`DELETE /v1/{org}/{dataset}`
+
+Delete dataset and all its contents
+
+### Objects
