@@ -4,7 +4,7 @@ The purpose of this document is to define the REST interface of the Registry com
 
 ## Authentication
 
-`POST /v1/users/authenticate`
+`POST /users/authenticate`
 
 Authenticate with the server. 
 
@@ -43,19 +43,19 @@ Organization example:
 }
 ```
 
-`GET /v1/ddb/`
+`GET /ddb/`
 
 List all organizations
 
-`GET /v1/ddb/{org}`
+`GET /ddb/{org}`
 
 Get details of organization and list datasets #ref Dataset
 
-`POST /v1/ddb/{org}`
+`POST /ddb/{org}`
 
 Create new organization
 
-`DELETE /v1/ddb/{org}`
+`DELETE /ddb/{org}`
 
 Delete organization and all its contents
 
@@ -79,19 +79,19 @@ Dataset example:
 }
 ```
 
-`GET /v1/ddb/{org}/{dataset}`
+`GET /ddb/{org}/{dataset}`
 
 Get details of dataset
 
-`POST /v1/ddb/{org}/{dataset}`
+`POST /ddb/{org}/{dataset}`
 
 Create new dataset
 
-`PUT /v1/ddb/{org}/{dataset}`
+`PUT /ddb/{org}/{dataset}`
 
 Edit dataset
 
-`DELETE /v1/ddb/{org}/{dataset}`
+`DELETE /ddb/{org}/{dataset}`
 
 Delete dataset and all its contents
 
@@ -99,124 +99,134 @@ Delete dataset and all its contents
 
 Object of type `image` example:
 
+Should match `ddb info --format json DJI_0287.JPG`
+
 ```yaml
 {
-    "type": "image",
-    "parentObject": 234,
-    "id": 123,
-    
-    "name": "DJI_0287.JPG",
-    "creationDate": "2019-04-23T18:26:43.511Z",
-    "size": 8186054,
-    "lastEdit": "2020-05-12T12:54:21.135Z",
-    "hash": "08e395b4e17afb4572c906d5b5bb1611165d2feb",
+  "id": 123,
+  "path": "path/to/DJI_0287.JPG",
+  "cdate": 1481082134, // UTC unix timestamp
+  "mtime": 1481082134,
+  "hash": "08e395b4e17afb4572c906d5b5bb1611165d2feb",
+  "depth": 0,
+  "size": 4024770,
+  "type": 3,  // See https://github.com/DroneDB/DroneDB/blob/master/libs/types.h
 
-    "location": {
-        "latitude": "45.494552",
-        "longitude": "9.110414",
-        "altitude": "12.33423434",
-    },    
-    "cameraOrientation": {
-        "pitch": 43,
-        "yaw": 12,
-        "roll": -10
+  "meta": {
+    "cameraPitch": -89.9000015258789,
+    "cameraRoll": 0.0,
+    "cameraYaw": 45.0,
+    "captureTime": 1466717519000.0,
+    "focalLength": 3.4222222222222225,
+    "focalLength35": 20.0,
+    "height": 2250,
+    "make": "DJI",
+    "model": "FC300S",
+    "orientation": 1,
+    "sensor": "dji fc300s",
+    "sensorHeight": 3.4650000000000003,
+    "sensorWidth": 6.16,
+    "width": 4000
+  },
+  "point_geom": {
+    "crs": {
+      "properties": {
+        "name": "EPSG:4326"
+      },
+      "type": "name"
     },
-    "imageSize": {
-        "width": 2240,
-        "height": 1680
+    "geometry": {
+      "coordinates": [
+        -91.99455988888889,
+        46.842607083333334,
+        198.31
+      ],
+      "type": "Point"
     },
-    "focal": {
-        "length": 21,
-        "length35": 43
+    "properties": {},
+    "type": "Feature"
+  },
+  "polygon_geom": {
+    "crs": {
+      "properties": {
+        "name": "EPSG:4326"
+      },
+      "type": "name"
     },
-    "sensorSize": {
-        "width": 2.3,
-        "height": 2.5
+    "geometry": {
+      "coordinates": [
+        [
+          [
+            -91.9946977338554,
+            46.842964997231924,
+            158.51000076293946
+          ],
+          [
+            -91.9950761686676,
+            46.84271189347757,
+            158.51000076293946
+          ],
+          [
+            -91.99442040670127,
+            46.84225026546232,
+            158.51000076293946
+          ],
+          [
+            -91.99404197212225,
+            46.84250336706982,
+            158.51000076293946
+          ],
+          [
+            -91.9946977338554,
+            46.842964997231924,
+            158.51000076293946
+          ]
+        ]
+      ],
+      "type": "Polygon"
     },
-    "metadata": {
-        "Manufacturer": "CASIO",
-        "Model": "QV-4000",
-        "Orientation": "top - left",
-        "Software": "Ver1.01",
-        "DateTime": "2003:08:11 16:45:32",
-        "YCbCr": "Positioning	centered",
-        "Compression": "JPEG compression",
-        "x-Resolution": "72.00",
-        "y-Resolution": "72.00",
-        "ResolutionUnit": "Inch",
-        "ExposureTime": "1/659 sec.",
-        "FNumber": "f/4.0",
-        "ExposureProgram": "Normal program",
-        "ExifVersion": "Exif Version 2.1",
-        "DateTimeOriginal": "2003:08:11 16:45:32",
-        "DateTimeDigitized": "2003:08:11 16:45:32",
-        "ComponentsConfiguration": "Y Cb Cr -",
-        "CompressedBitsPerPixel": "4.01",
-        "ExposureBias": "0.0",
-        "MaxApertureValue": "2.00",
-        "MeteringMode": "Pattern",
-        "Flash": "Flash did not fire.",
-        "FocalLength": "20.1 mm",
-        "MakerNote": "432 bytes unknown data",
-        "FlashPixVersion": "FlashPix Version 1.0",
-        "ColorSpace": "sRGB",
-        "PixelXDimension": "2240",
-        "PixelYDimension": "1680",
-        "FileSource": "DSC",
-        "InteroperabilityIndex": "R98",
-        "InteroperabilityVersion": "(null)"
-    },
-    "notes": "This image is really good"
+    "properties": {},
+    "type": "Feature"
+  }
 }
 ```
-If the object has no parent, the field `parentObject` is null
+
+Hierarchy information can be inferred from `path`.
 
 Object of type `folder` example:
 
 ```yaml
 {
-    "type": "folder",
-    "parentObject": 194,
-    "id": 9,
-
-    "name": "images",
-    "creationDate": "2019-04-23T18:26:43.511Z",
-    "size": 576856,
-    "objectsCount": 32,
-    "lastEdit": "2020-05-12T12:54:21.135Z",
-    "hash": "08e395b4e17afb4572c906d5b5bb1611165d2feb",
-    
-    "metadata": {
-        "pilot": "James H. Doolittle"        
-    },
-    "notes": "I was in a rush"
+    "type": 1,
+    "path": "path/to"
+    ....
 }
 ```
 
-`GET /v1/ddb/{org}/{dataset}/obj`
+Has a parent at "path".
+
+`GET /ddb/{org}/{dataset}/{path}`
 
 List objects inside dataset
 
-`GET /v1/ddb/{org}/{dataset}/obj/{obj}`
-
 Get object info
 
-`GET /v1/ddb/{org}/{dataset}/obj/{obj}/data`
+`GET /ddb/{org}/{dataset}/{path/to/file}/info`
 
 Get object data (binary download), only for content files: images, etc...
 
-`POST /v1/ddb/{org}/{dataset}/obj/{obj}/data`
+`GET /ddb/{org}/{dataset}/{path/to/file}`
 
 Replace object data (binary upload), only for content files: images, etc...
 
-`POST /v1/ddb/{org}/{dataset}/obj/`
+`POST /ddb/{org}/{dataset}/{path/to/file}`
 
 Create new object
 
-`PUT /v1/ddb/{org}/{dataset}/obj/{obj}`
+`PUT /ddb/{org}/{dataset}/{path/to/file}`
 
 Edit object
 
-`DELETE /v1/ddb/{org}/{dataset}/obj/{obj}`
+`DELETE /ddb/{org}/{dataset}/{path/to/file}`
 
 Delete object
