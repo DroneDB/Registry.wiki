@@ -191,7 +191,7 @@ Should match `ddb info --format json DJI_0287.JPG`
 }
 ```
 
-Hierarchy information can be inferred from `path`.
+Hierarchy information can be inferred from `path`. Efficient queries can be further performed using "depth".
 
 Object of type `folder` example:
 
