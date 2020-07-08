@@ -2,6 +2,33 @@
 
 The purpose of this document is to define the REST interface of the Registry component
 
+## Authentication
+
+`POST /v1/users/authenticate`
+
+Authenticate with the server. 
+
+Request body:
+
+```yaml
+{ 
+    "username": "test", 
+    "password": "12345678"
+}
+```
+Response:
+
+```yaml
+{ 
+    "id": "1", 
+    "firstName": "John",
+    "lastName": "Bolton",
+    "userName": "test",
+    "password": null,
+    "token": "[...]"
+}
+```
+
 ## Filesystem
 
 ### Organization
@@ -16,19 +43,19 @@ Organization example:
 }
 ```
 
-`GET /v1/`
+`GET /v1/ddb/`
 
 List all organizations
 
-`GET /v1/{org}`
+`GET /v1/ddb/{org}`
 
 Get details of organization and list datasets #ref Dataset
 
-`POST /v1/{org}`
+`POST /v1/ddb/{org}`
 
 Create new organization
 
-`DELETE /v1/{org}`
+`DELETE /v1/ddb/{org}`
 
 Delete organization and all its contents
 
@@ -52,19 +79,19 @@ Dataset example:
 }
 ```
 
-`GET /v1/{org}/{dataset}`
+`GET /v1/ddb/{org}/{dataset}`
 
 Get details of dataset
 
-`POST /v1/{org}/{dataset}`
+`POST /v1/ddb/{org}/{dataset}`
 
 Create new dataset
 
-`PUT /v1/{org}/{dataset}`
+`PUT /v1/ddb/{org}/{dataset}`
 
 Edit dataset
 
-`DELETE /v1/{org}/{dataset}`
+`DELETE /v1/ddb/{org}/{dataset}`
 
 Delete dataset and all its contents
 
@@ -166,30 +193,30 @@ Object of type `folder` example:
 }
 ```
 
-`GET /v1/{org}/{dataset}/obj`
+`GET /v1/ddb/{org}/{dataset}/obj`
 
 List objects inside dataset
 
-`GET /v1/{org}/{dataset}/obj/{obj}`
+`GET /v1/ddb/{org}/{dataset}/obj/{obj}`
 
 Get object info
 
-`GET /v1/{org}/{dataset}/obj/{obj}/data`
+`GET /v1/ddb/{org}/{dataset}/obj/{obj}/data`
 
 Get object data (binary download), only for content files: images, etc...
 
-`POST /v1/{org}/{dataset}/obj/{obj}/data`
+`POST /v1/ddb/{org}/{dataset}/obj/{obj}/data`
 
 Replace object data (binary upload), only for content files: images, etc...
 
-`POST /v1/{org}/{dataset}/obj/`
+`POST /v1/ddb/{org}/{dataset}/obj/`
 
 Create new object
 
-`PUT /v1/{org}/{dataset}/obj/{obj}`
+`PUT /v1/ddb/{org}/{dataset}/obj/{obj}`
 
 Edit object
 
-`DELETE /v1/{org}/{dataset}/obj/{obj}`
+`DELETE /v1/ddb/{org}/{dataset}/obj/{obj}`
 
 Delete object
