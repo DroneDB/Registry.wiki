@@ -1,0 +1,5 @@
+
+The purpose of this document is to define the REST interface of the Registry component
+
+## Authentication
+
