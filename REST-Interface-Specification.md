@@ -108,7 +108,7 @@ Should match `ddb info --format json DJI_0287.JPG`
   "cdate": 1481082134, // UTC unix timestamp
   "mtime": 1481082134,
   "hash": "08e395b4e17afb4572c906d5b5bb1611165d2feb",
-  "depth": 0,
+  "depth": 2,
   "size": 4024770,
   "type": 3,  // See https://github.com/DroneDB/DroneDB/blob/master/libs/types.h
 
