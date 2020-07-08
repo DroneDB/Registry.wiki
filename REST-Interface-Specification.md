@@ -40,3 +40,27 @@ Edit dataset
 Delete dataset and all its contents
 
 ### Objects
+
+`GET /v1/{org}/{dataset}/obj`
+
+List objects inside dataset
+
+`GET /v1/{org}/{dataset}/obj/{obj}`
+
+Get object info
+
+`GET /v1/{org}/{dataset}/obj/{obj}/data`
+
+Get object data (binary)
+
+`POST /v1/{org}/{dataset}/obj/`
+
+Create new object
+
+`PUT /v1/{org}/{dataset}/obj/{obj}`
+
+Edit object
+
+`DELETE /v1/{org}/{dataset}/obj/{obj}`
+
+Delete object
