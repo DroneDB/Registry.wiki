@@ -11,8 +11,8 @@ Organization example:
 ```yaml
 { 
     "name": "orgname", 
-    "creationDate": 
-    "2019-04-23T18:25:43.511Z"
+    "description": "This organization has got the best datasets!"
+    "creationDate": "2019-04-23T18:25:43.511Z"
 }
 ```
 
@@ -38,7 +38,8 @@ Dataset example:
 
 ```yaml
 {
-    "name": "dataset name",
+    "name": "odm_data_aukerman",
+    "description": "Here it is a realy good dataset",
     "creationDate": "2019-04-23T18:25:43.511Z",
     "license": "Creative Commons Zero v1.0 Universal",
     "size": 340123382,
@@ -69,20 +70,25 @@ Delete dataset and all its contents
 
 ### Objects
 
-Object example:
+Object of type `image` example:
 
 ```yaml
 {
-    "fileName": "DJI_0287.JPG",
+    "type": "image",
+    "parentObject": 234,
+    "id": 123,
+    
+    "name": "DJI_0287.JPG",
     "creationDate": "2019-04-23T18:26:43.511Z",
     "size": 8186054,
     "lastEdit": "2020-05-12T12:54:21.135Z",
+    "hash": "08e395b4e17afb4572c906d5b5bb1611165d2feb",
+
     "location": {
         "latitude": "45.494552",
         "longitude": "9.110414",
         "altitude": "12.33423434",
-    },
-    "hash": "08e395b4e17afb4572c906d5b5bb1611165d2feb",
+    },    
     "cameraOrientation": {
         "pitch": 43,
         "yaw": 12,
@@ -132,7 +138,31 @@ Object example:
         "FileSource": "DSC",
         "InteroperabilityIndex": "R98",
         "InteroperabilityVersion": "(null)"
-    }
+    },
+    "notes": "This image is really good"
+}
+```
+If the object has no parent, the field `parentObject` is null
+
+Object of type `folder` example:
+
+```yaml
+{
+    "type": "folder",
+    "parentObject": 194,
+    "id": 9,
+
+    "name": "images",
+    "creationDate": "2019-04-23T18:26:43.511Z",
+    "size": 576856,
+    "objectsCount": 32,
+    "lastEdit": "2020-05-12T12:54:21.135Z",
+    "hash": "08e395b4e17afb4572c906d5b5bb1611165d2feb",
+    
+    "metadata": {
+        "pilot": "James H. Doolittle"        
+    },
+    "notes": "I was in a rush"
 }
 ```
 
@@ -146,11 +176,11 @@ Get object info
 
 `GET /v1/{org}/{dataset}/obj/{obj}/data`
 
-Get object data (binary download)
+Get object data (binary download), only for content files: images, etc...
 
 `POST /v1/{org}/{dataset}/obj/{obj}/data`
 
-Replace object data (binary upload)
+Replace object data (binary upload), only for content files: images, etc...
 
 `POST /v1/{org}/{dataset}/obj/`
 
