@@ -1,1 +1,3 @@
-Welcome to the registry wiki!
+Welcome to the Registry wiki!
+
+ - [REST Interface Specification](REST-Interface-Specification)
