@@ -191,6 +191,10 @@ Should match `ddb info --format json DJI_0287.JPG`
 }
 ```
 
+Both the `point_geom` and `polygon_geom` follow the GeoJson specification 
+
+https://geojson.io/ and https://en.wikipedia.org/wiki/GeoJSON
+
 Hierarchy information can be inferred from `path`. Efficient queries can be further performed using "depth".
 
 Object of type `folder` example:
