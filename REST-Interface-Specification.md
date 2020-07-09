@@ -72,7 +72,7 @@ Dataset example:
     "size": 340123382,
     "objectsCount": 194,
     "lastEdit": "2020-05-12T12:54:21.135Z",
-    "metadata": { 
+    "meta": { 
         "key1": "value1", 
         "key2": "value2" 
     },
