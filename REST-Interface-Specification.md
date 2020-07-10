@@ -39,7 +39,7 @@ Params: `tag` (org/dataset), `password` (optional, if set private, otherwise pub
 
 `POST /ddb/share/commit`
 
-Note: see https://github.com/OpenDroneMap/NodeODM/blob/master/docs/index.adoc#post-tasknewinit, https://github.com/OpenDroneMap/NodeODM/blob/master/docs/index.adoc#post-tasknewuploaduuid and https://github.com/OpenDroneMap/NodeODM/blob/master/docs/index.adoc#post-tasknewcommituuid for inspiration.
+Note: see https://github.com/OpenDroneMap/NodeODM/blob/master/docs/index.adoc#post-tasknewinit, https://github.com/OpenDroneMap/NodeODM/blob/master/docs/index.adoc#post-tasknewuploaduuid and https://github.com/OpenDroneMap/NodeODM/blob/master/docs/index.adoc#post-tasknewcommituuid for inspiration, does not need to match, but it's a starting point. Perhaps there's better ways.
 
 Calls to `/ddb/share/upload` can be parallel to allow for parallel uploads.
 
