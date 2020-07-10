@@ -29,6 +29,20 @@ Response:
 }
 ```
 
+## Share
+
+`POST /ddb/share/init`
+
+Params: `tag` (org/dataset), `password` (optional, if set private, otherwise public dataset)
+
+`POST /ddb/share/upload`
+
+`POST /ddb/share/commit`
+
+Note: see https://github.com/OpenDroneMap/NodeODM/blob/master/docs/index.adoc#post-tasknewinit, https://github.com/OpenDroneMap/NodeODM/blob/master/docs/index.adoc#post-tasknewuploaduuid and https://github.com/OpenDroneMap/NodeODM/blob/master/docs/index.adoc#post-tasknewcommituuid for inspiration.
+
+Calls to `/ddb/share/upload` can be parallel to allow for parallel uploads.
+
 ## Filesystem
 
 ### Organization
