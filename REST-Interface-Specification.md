@@ -119,7 +119,6 @@ Should match `ddb info --format json DJI_0287.JPG`
 {
   "id": 123,
   "path": "path/to/DJI_0287.JPG",
-  "cdate": 1481082134, // UTC unix timestamp
   "mtime": 1481082134,
   "hash": "08e395b4e17afb4572c906d5b5bb1611165d2feb",
   "depth": 2,
