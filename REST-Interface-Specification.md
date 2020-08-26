@@ -25,6 +25,14 @@ Response:
 }
 ```
 
+The token is a JWT token.
+
+## Making Authenticated Requests
+
+To make requests to a protected endpoint, you must pass the header:
+
+`Authentication: Bearer <token>`
+
 ## Share
 
 `POST /ddb/share/init`
