@@ -21,10 +21,6 @@ Response:
 ```yaml
 { 
     "id": "1", 
-    "firstName": "John",
-    "lastName": "Bolton",
-    "userName": "test",
-    "password": null,
     "token": "[...]"
 }
 ```
@@ -33,17 +29,50 @@ Response:
 
 `POST /ddb/share/init`
 
-Params: `tag` (org/dataset), `password` (optional, if set private, otherwise public dataset)
+Initializes a new share transaction and creates a new upload batch. It allows the client to create a new organization and dataset in one call. 
 
-`POST /ddb/share/upload`
+Request body:
 
-`POST /ddb/share/commit`
+```yaml
+{
+    "organization": {
+        "id": "test",
+        "name": "Test organization",
+        "description": "This is a test organization",
+        "isPublic": true
+    },
+    "dataset": {
+        "slug": "first",
+        "name": "First dataset",
+        "description": "This is my first dataset",
+        "isPublic": true
+    }
+}
+```
 
-Note: see https://github.com/OpenDroneMap/NodeODM/blob/master/docs/index.adoc#post-tasknewinit, https://github.com/OpenDroneMap/NodeODM/blob/master/docs/index.adoc#post-tasknewuploaduuid and https://github.com/OpenDroneMap/NodeODM/blob/master/docs/index.adoc#post-tasknewcommituuid for inspiration, does not need to match, but it's a starting point. Perhaps there's better ways.
+the `description` fields are not mandatory. If not specified, the `isPublic` fields are set to false.
 
-Calls to `/ddb/share/upload` can be parallel to allow for parallel uploads.
+Response:
 
-## Filesystem
+```yaml
+{ 
+    "token": "[...]"
+}
+```
+
+This token identifies the batch and allows to perform the uploads using the `upload` endpoint
+
+`POST /ddb/share/upload/{token}/{path/to/file}`
+
+Adds a new file to a specific batch in a certain path. 
+Example: `/ddb/share/upload/Zg0GlCyth03Lp9sWnQAP7CeYgUyJ6aH9/IMG_20160904_130804.jpg`
+This call adds the file `IMG_20160904_130804.jpg` to the batch identified by `Zg0GlCyth03Lp9sWnQAP7CeYgUyJ6aH9` token
+
+Request body contains one field called `file` that contains the uploaded file.
+
+`POST /ddb/share/commit/{token}`
+
+Closes a batch, no more uploads are allowed.
 
 ### Organization
 
@@ -51,9 +80,11 @@ Organization example:
 
 ```yaml
 { 
-    "name": "orgname", 
+    "name": "test", 
     "description": "This organization has got the best datasets!"
-    "creationDate": "2019-04-23T18:25:43.511Z"
+    "creationDate": "2019-04-23T18:25:43.511Z",
+    "isPublic": true,
+    "owner": "micky"
 }
 ```
 
@@ -63,7 +94,7 @@ List all organizations
 
 `GET /ddb/{org}`
 
-Get details of organization and list datasets #ref Dataset
+Get details of organization
 
 `POST /ddb/{org}`
 
@@ -79,7 +110,8 @@ Dataset example:
 
 ```yaml
 {
-    "name": "odm_data_aukerman",
+    "id": "odm_data_aukerman"
+    "name": "ODM data Aukerman",
     "description": "Here it is a realy good dataset",
     "creationDate": "2019-04-23T18:25:43.511Z",
     "license": "Creative Commons Zero v1.0 Universal",
@@ -93,19 +125,19 @@ Dataset example:
 }
 ```
 
-`GET /ddb/{org}/{dataset}`
+`GET /ddb/{org}/ds/{dataset}`
 
 Get details of dataset
 
-`POST /ddb/{org}/{dataset}`
+`POST /ddb/{org}/ds/{dataset}`
 
 Create new dataset
 
-`PUT /ddb/{org}/{dataset}`
+`PUT /ddb/{org}/ds/{dataset}`
 
 Edit dataset
 
-`DELETE /ddb/{org}/{dataset}`
+`DELETE /ddb/{org}/ds/{dataset}`
 
 Delete dataset and all its contents
 
@@ -123,8 +155,7 @@ Should match `ddb info --format json DJI_0287.JPG`
   "hash": "08e395b4e17afb4572c906d5b5bb1611165d2feb",
   "depth": 2,
   "size": 4024770,
-  "type": 3,  // See https://github.com/DroneDB/DroneDB/blob/master/libs/types.h
-
+  "type": 3, 
   "meta": {
     "cameraPitch": -89.9000015258789,
     "cameraRoll": 0.0,
@@ -222,28 +253,18 @@ Object of type `folder` example:
 
 Has a parent at "path".
 
-`GET /ddb/{org}/{dataset}/{path}`
+`GET /ddb/{org}/ds/{dataset}/info/{path/to/file}`
 
-List objects inside dataset
+List objects inside dataset (file infos)
 
-Get object info
-
-`GET /ddb/{org}/{dataset}/{path/to/file}/info`
+`GET /ddb/{org}/ds/{dataset}/obj/{path/to/file}`
 
 Get object data (binary download), only for content files: images, etc...
 
-`GET /ddb/{org}/{dataset}/{path/to/file}`
-
-Replace object data (binary upload), only for content files: images, etc...
-
-`POST /ddb/{org}/{dataset}/{path/to/file}`
+`POST /ddb/{org}/ds/{dataset}/obj/{path/to/file}`
 
 Create new object
 
-`PUT /ddb/{org}/{dataset}/{path/to/file}`
-
-Edit object
-
-`DELETE /ddb/{org}/{dataset}/{path/to/file}`
+`DELETE /ddb/{org}/{dataset}/obj/{path/to/file}`
 
 Delete object
