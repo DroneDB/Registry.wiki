@@ -10,7 +10,7 @@ Authenticate with the server.
 
 Request body:
 
-```yaml
+```json
 { 
     "username": "test", 
     "password": "12345678"
@@ -18,7 +18,7 @@ Request body:
 ```
 Response:
 
-```yaml
+```json
 { 
     "id": "1", 
     "token": "[...]"
@@ -33,7 +33,7 @@ Initializes a new share transaction and creates a new upload batch. It allows th
 
 Request body:
 
-```yaml
+```json
 {
     "organization": {
         "id": "test",
@@ -54,7 +54,7 @@ the `description` fields are not mandatory. If not specified, the `isPublic` fie
 
 Response:
 
-```yaml
+```json
 { 
     "token": "[...]"
 }
@@ -78,10 +78,10 @@ Closes a batch, no more uploads are allowed.
 
 Organization example:
 
-```yaml
+```json
 { 
     "name": "test", 
-    "description": "This organization has got the best datasets!"
+    "description": "This organization has got the best datasets!",
     "creationDate": "2019-04-23T18:25:43.511Z",
     "isPublic": true,
     "owner": "micky"
@@ -108,9 +108,9 @@ Delete organization and all its contents
 
 Dataset example:
 
-```yaml
+```json
 {
-    "id": "odm_data_aukerman"
+    "id": "odm_data_aukerman",
     "name": "ODM data Aukerman",
     "description": "Here it is a realy good dataset",
     "creationDate": "2019-04-23T18:25:43.511Z",
@@ -141,13 +141,46 @@ Edit dataset
 
 Delete dataset and all its contents
 
+`GET /ddb/{org}/ds/{dataset}/batches`
+
+Get the loading batches of the dataset
+
+Example:
+
+```json
+[
+    {
+        "token": "Zg0GlCyth03Lp9sWnQAP7CeYgUyJ6aH9",
+        "userName": "admin",
+        "start": "2020-08-25T18:54:10.4307917",
+        "end": "2020-08-25T19:15:26.8173472",
+        "entries": [
+            {
+                "path": "IMG_20160904_130800.jpg",
+                "hash": "6359eeb281646f69282b334bf7799ace39ea3dde8f5b7aeb171da53221e85ecc",
+                "type": 6,
+                "size": 1636264,
+                "addedOn": "2020-08-25T19:10:56.1774135"
+            },
+            {
+                "path": "IMG_20160904_130804.jpg",
+                "hash": "dfddecc1f7f9f3a885a8576d2f36922926106379b6e54bc0d5979e410aa78946",
+                "type": 6,
+                "size": 1547671,
+                "addedOn": "2020-08-25T19:11:57.7840843"
+            }
+        ]
+    }
+]
+```
+
 ### Objects
 
 Object of type `image` example:
 
 Should match `ddb info --format json DJI_0287.JPG`
 
-```yaml
+```json
 {
   "id": 123,
   "path": "path/to/DJI_0287.JPG",
@@ -243,7 +276,7 @@ Hierarchy information can be inferred from `path`. Efficient queries can be furt
 
 Object of type `folder` example:
 
-```yaml
+```json
 {
     "type": 1,
     "path": "path/to"
