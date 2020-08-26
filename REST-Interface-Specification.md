@@ -104,7 +104,7 @@ List all organizations
 
 Get details of organization
 
-`POST /ddb/{org}`
+`POST /ddb/`
 
 Create new organization
 
