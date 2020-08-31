@@ -109,6 +109,17 @@ Get details of organization
 
 Create new organization
 
+Curl Example
+
+```
+curl --location --request POST 'https://localhost:44359/ddb/' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6IjRkODgwMDlmLTQ4NjItNDM3Ni1hYjRhLWNlYzZjMWI0OTUxNCIsImFkbWluIjoiVHJ1ZSIsIm5iZiI6MTU5ODg5MzQ0OCwiZXhwIjoxNTk5NDk4MjQ4LCJpYXQiOjE1OTg4OTM0NDh9.ttFMcFsok4USUU-jBcGa34rD5LOdOyshoTw8Mvqk5Ww' \
+--form 'slug=test' \
+--form 'name=Test org' \
+--form 'description=This organization has got the best datasets!' \
+--form 'isPublic=true'
+```
+
 `DELETE /ddb/{org}`
 
 Delete organization and all its contents
