@@ -88,7 +88,8 @@ Organization example:
 
 ```json
 { 
-    "name": "test", 
+    "slug": "test"
+    "name": "Test org", 
     "description": "This organization has got the best datasets!",
     "creationDate": "2019-04-23T18:25:43.511Z",
     "isPublic": true,
