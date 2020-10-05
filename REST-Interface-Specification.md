@@ -35,50 +35,35 @@ To make requests to a protected endpoint, you must pass the header:
 
 ## Share
 
-`POST /ddb/share/init`
+`POST /share/init`
 
 Initializes a new share transaction and creates a new upload batch. It allows the client to create a new organization and dataset in one call. 
 
 Request body:
 
-```json
-{
-    "organization": {
-        "id": "test",
-        "name": "Test organization",
-        "description": "This is a test organization",
-        "isPublic": true
-    },
-    "dataset": {
-        "slug": "first",
-        "name": "First dataset",
-        "description": "This is my first dataset",
-        "isPublic": true
-    }
-}
+```text
+tag=organization/dataset
 ```
-
-the `description` fields are not mandatory. If not specified, the `isPublic` fields are set to false.
+The tag parameter is optional. If not provided the registry will use the current user default organization and auto-generate a new dataset for the batch.
 
 Response:
 
 ```json
-{ 
-    "token": "[...]"
+{
+    "token": "[..]",
+    "tag": "organization/dataset"
 }
 ```
 
 This token identifies the batch and allows to perform the uploads using the `upload` endpoint
 
-`POST /ddb/share/upload/{token}/{path/to/file}`
+`POST /share/upload/[token]`
 
 Adds a new file to a specific batch in a certain path. 
-Example: `/ddb/share/upload/Zg0GlCyth03Lp9sWnQAP7CeYgUyJ6aH9/IMG_20160904_130804.jpg`
-This call adds the file `IMG_20160904_130804.jpg` to the batch identified by `Zg0GlCyth03Lp9sWnQAP7CeYgUyJ6aH9` token
 
-Request body contains one field called `file` that contains the uploaded file.
+The request body contains two fields: file and path. The first one is the file to upload, the latter is the path where to upload.
 
-`POST /ddb/share/commit/{token}`
+`POST /share/commit/{token}`
 
 Closes a batch, no more uploads are allowed.
 
@@ -97,22 +82,22 @@ Organization example:
 }
 ```
 
-`GET /ddb/`
+`GET /orgs/`
 
 List all organizations
 
-`GET /ddb/{org}`
+`GET /orgs/{org}`
 
 Get details of organization
 
-`POST /ddb/`
+`POST /orgs/`
 
 Create new organization
 
 Curl Example
 
 ```
-curl --location --request POST 'https://localhost:44359/ddb/' \
+curl --location --request POST 'https://localhost:44359/orgs/' \
 --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6IjRkODgwMDlmLTQ4NjItNDM3Ni1hYjRhLWNlYzZjMWI0OTUxNCIsImFkbWluIjoiVHJ1ZSIsIm5iZiI6MTU5ODg5MzQ0OCwiZXhwIjoxNTk5NDk4MjQ4LCJpYXQiOjE1OTg4OTM0NDh9.ttFMcFsok4USUU-jBcGa34rD5LOdOyshoTw8Mvqk5Ww' \
 --form 'slug=test' \
 --form 'name=Test org' \
@@ -120,7 +105,7 @@ curl --location --request POST 'https://localhost:44359/ddb/' \
 --form 'isPublic=true'
 ```
 
-`DELETE /ddb/{org}`
+`DELETE /orgs/{org}`
 
 Delete organization and all its contents
 
@@ -145,23 +130,23 @@ Dataset example:
 }
 ```
 
-`GET /ddb/{org}/ds/{dataset}`
+`GET /orgs/{org}/ds/{dataset}`
 
 Get details of dataset
 
-`POST /ddb/{org}/ds/{dataset}`
+`POST /orgs/{org}/ds/{dataset}`
 
 Create new dataset
 
-`PUT /ddb/{org}/ds/{dataset}`
+`PUT /orgs/{org}/ds/{dataset}`
 
 Edit dataset
 
-`DELETE /ddb/{org}/ds/{dataset}`
+`DELETE /orgs/{org}/ds/{dataset}`
 
 Delete dataset and all its contents
 
-`GET /ddb/{org}/ds/{dataset}/batches`
+`GET /orgs/{org}/ds/{dataset}/batches`
 
 Get the loading batches of the dataset
 
@@ -306,18 +291,18 @@ Object of type `folder` example:
 
 Has a parent at "path".
 
-`GET /ddb/{org}/ds/{dataset}/info/{path/to/file}`
+`GET /orgs/{org}/ds/{dataset}/info`
 
 List objects inside dataset (file infos)
 
-`GET /ddb/{org}/ds/{dataset}/obj/{path/to/file}`
+`GET /orgs/{org}/ds/{dataset}/obj`
 
 Get object data (binary download), only for content files: images, etc...
 
-`POST /ddb/{org}/ds/{dataset}/obj/{path/to/file}`
+`POST /orgs/{org}/ds/{dataset}/obj`
 
 Create new object
 
-`DELETE /ddb/{org}/{dataset}/obj/{path/to/file}`
+`DELETE /orgs/{org}/{dataset}/obj`
 
 Delete object
